@@ -1,0 +1,39 @@
+@baseUrl = http://localhost:8000
+@email = auth-smoke@example.com
+@password = local-test-password
+
+### Register a local test account (201)
+# Use a fresh email to repeat registration.
+# @no-cookie-jar
+POST {{baseUrl}}/auth/sign-up
+Content-Type: application/json
+
+{
+  "email": "{{email}}",
+  "password": "{{password}}"
+}
+
+### Sign in (200)
+# @no-cookie-jar
+POST {{baseUrl}}/auth/sign-in
+Content-Type: application/json
+
+{
+  "email": "{{email}}",
+  "password": "{{password}}"
+}
+
+### Read the current profile (200)
+# @no-cookie-jar
+GET {{baseUrl}}/me
+Cookie: {{sessionCookie}}
+
+### Sign out (204)
+# @no-cookie-jar
+POST {{baseUrl}}/auth/sign-out
+Cookie: {{sessionCookie}}
+
+### Confirm the previous session was revoked (401)
+# @no-cookie-jar
+GET {{baseUrl}}/me
+Cookie: {{sessionCookie}}

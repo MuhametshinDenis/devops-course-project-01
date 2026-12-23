@@ -1,0 +1,26 @@
+{
+  "name": "devops-course-project-01",
+  "version": "1.0.0",
+  "description": "",
+  "main": "index.js",
+  "scripts": {
+    "prepare": "husky",
+    "dev:api": "pnpm -C apps/api start:dev",
+    "dev:web": "pnpm -C apps/web dev",
+    "lint": "pnpm -C apps/api lint && pnpm -C apps/web lint",
+    "typecheck": "pnpm -C apps/api exec tsc --noEmit && pnpm -C apps/web exec tsc --noEmit",
+    "check": "pnpm lint && pnpm typecheck",
+    "compose:up": "docker compose up -d --wait",
+    "compose:down": "docker compose down",
+    "compose:stop": "docker compose stop",
+    "compose:restart": "docker compose restart",
+    "compose:ps": "docker compose ps -a",
+    "compose:logs": "docker compose logs -f --tail=100",
+    "compose:config": "docker compose config --quiet"
+  },
+  "private": true,
+  "devDependencies": {
+    "husky": "^9.1.7",
+    "prettier": "3.10.3"
+  }
+}

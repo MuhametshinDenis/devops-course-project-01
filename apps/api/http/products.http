@@ -1,0 +1,40 @@
+@baseUrl = http://localhost:8000
+@productId =
+
+### Read the catalog (sign in with either role in auth.http first)
+# @no-cookie-jar
+GET {{baseUrl}}/products
+Cookie: {{sessionCookie}}
+
+### Create a product (run sign-in as an admin in auth.http first)
+# @no-cookie-jar
+POST {{baseUrl}}/products
+Cookie: {{sessionCookie}}
+Content-Type: application/json
+
+{
+  "name": "Ceramic mug",
+  "description": "A 350 ml mug",
+  "priceMinor": 129900,
+  "imageUrl": null
+}
+
+### Read product details (set productId above)
+# @no-cookie-jar
+GET {{baseUrl}}/products/{{productId}}
+Cookie: {{sessionCookie}}
+
+### Update a product
+# @no-cookie-jar
+PATCH {{baseUrl}}/products/{{productId}}
+Cookie: {{sessionCookie}}
+Content-Type: application/json
+
+{
+  "priceMinor": 119900
+}
+
+### Delete a product
+# @no-cookie-jar
+DELETE {{baseUrl}}/products/{{productId}}
+Cookie: {{sessionCookie}}

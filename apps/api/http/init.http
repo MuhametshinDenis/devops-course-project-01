@@ -1,0 +1,13 @@
+@baseUrl = http://localhost:8000
+@adminEmail = admin@example.com
+@adminPassword = YOUR_PASSWORD
+
+### Initialize an empty database (201; subsequent requests return 409)
+# Set adminPassword in http-client.private.env.json for your local environment.
+POST {{baseUrl}}/init
+Content-Type: application/json
+
+{
+  "email": "{{adminEmail}}",
+  "password": "{{adminPassword}}"
+}
